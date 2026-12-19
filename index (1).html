@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIRI YA FEDHA ZA BIASHARA — Adilu Y. Buryo | SME Tanzania</title>
+  <style>
+    :root {
+      --navy: #142B46;
+      --navy-deep: #060E18;
+      --gold: #F2C14E;
+      --gold-bright: #FFD166;
+      --white: #FFFFFF;
+      --dark: #111827;
+      --muted: #4B5563;
+      --bg: #F5F7FA;
+      --border: #E2E8F0;
+      --wa: #16A34A;
+      --wa-hover: #15803D;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: var(--dark); background: var(--white); line-height: 1.65; font-size: 16px;
+      padding-bottom: 66px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .col { max-width: 740px; margin: 0 auto; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .bg-light { background: var(--bg); }
+    .bg-navy { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color: var(--white); border-bottom: none; }
+    .pill {
+      display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--navy); background: rgba(242, 193, 78, 0.32); border: 1px solid rgba(242, 193, 78, 0.6);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero .pill, .bg-navy .pill { color: var(--gold); background: rgba(242, 193, 78, 0.14); border-color: rgba(242, 193, 78, 0.4); }
+    h1, h2, h3 { line-height: 1.2; font-weight: 900; letter-spacing: -0.02em; }
+    h2 { font-size: 1.75rem; color: var(--navy); margin-bottom: 16px; }
+    .bg-navy h2 { color: var(--white); }
+    p { margin-bottom: 16px; }
+    .bg-navy p { color: #E2E8F0; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 60; background: rgba(6, 14, 24, 0.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 11px 0; color: var(--white);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-weight: 800; font-size: 0.85rem; }
+    .brand span { color: var(--gold); }
+    .nav-btn { padding: 8px 14px; border-radius: 7px; font-size: 0.82rem; font-weight: 800; text-decoration: none; background: var(--gold); color: var(--navy); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 15px 24px;
+      font-size: 0.96rem; font-weight: 800; text-decoration: none; border-radius: 8px;
+      cursor: pointer; border: 1px solid transparent; width: 100%; text-align: center;
+    }
+    @media (min-width: 640px) { .btn { width: auto; } h2 { font-size: 2.15rem; } }
+    .btn-gold { background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%); color: var(--navy); box-shadow: 0 8px 22px rgba(242,193,78,0.35); }
+    .btn-outline { border-color: rgba(255,255,255,0.35); color: var(--white); background: rgba(255,255,255,0.06); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-wa { background: var(--wa); color: var(--white); font-size: 1.04rem; box-shadow: 0 8px 20px rgba(22,163,74,0.35); }
+
+    /* HERO */
+    .hero {
+      background: radial-gradient(85% 75% at 75% 25%, #1D3B5E 0%, var(--navy-deep) 80%);
+      color: var(--white); padding: 50px 0 64px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 840px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .hero h1 { font-size: 1.95rem; margin-bottom: 16px; }
+    @media (min-width: 640px) { .hero h1 { font-size: 2.5rem; } }
+    .hero h1 span { color: var(--gold); }
+    .hook-quote {
+      background: rgba(255,255,255,0.07); border-left: 4px solid var(--gold);
+      padding: 16px 18px; border-radius: 0 10px 10px 0; margin: 20px 0 24px; color: #F8FAFC;
+    }
+    .cta-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .cta-row { flex-direction: row; flex-wrap: wrap; } }
+
+    /* BOOK COVER DISPLAY (REAL IMAGE + BUILT-IN REPLICA FALLBACK) */
+    .cover-wrap { text-align: center; }
+    .cover-wrap img {
+      max-width: 310px; width: 100%; border-radius: 8px;
+      box-shadow: 0 28px 56px -12px rgba(0,0,0,0.75), 0 0 0 1px rgba(242,193,78,0.4);
+    }
+    .book-mockup {
+      max-width: 295px; margin: 0 auto; background: linear-gradient(160deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: var(--navy); border-radius: 8px 14px 14px 8px; padding: 28px 22px; text-align: center;
+      border-left: 12px solid #0B192C; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+      box-shadow: 0 28px 56px -12px rgba(0,0,0,0.75);
+    }
+    .book-badge { display: inline-block; background: var(--navy); color: var(--gold); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.08em; }
+    .book-title-art { font-size: 1.75rem; font-weight: 900; color: var(--navy); line-height: 1.1; margin: 18px 0 10px; }
+    .book-title-art span { color: #B45309; display: block; font-size: 1.35rem; }
+    .book-sub-art { font-size: 0.9rem; font-weight: 700; color: #334155; border-top: 1px solid #CBD5E1; border-bottom: 1px solid #CBD5E1; padding: 10px 0; margin: 14px 0; }
+    .book-author-art { font-size: 0.95rem; font-weight: 900; color: var(--navy); letter-spacing: 0.05em; margin-top: 16px; }
+
+    /* CARDS & LETTER */
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 26px; box-shadow: 0 6px 20px rgba(20,43,70,0.06); }
+    .scene-list { list-style: none; margin: 20px 0; }
+    .scene-list li { padding: 15px 16px; background: var(--bg); border-left: 4px solid var(--navy); border-radius: 0 8px 8px 0; margin-bottom: 11px; }
+    .scene-list li strong { color: var(--navy); display: block; margin-bottom: 3px; }
+    .alert-red { background: var(--red-soft); border: 1px solid #FECACA; border-left: 5px solid var(--red); padding: 18px 20px; border-radius: 0 10px 10px 0; margin: 22px 0; color: #7F1D1D; font-weight: 700; }
+
+    /* SELF DIAGNOSIS */
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px;
+      border: 1.5px solid var(--border); border-radius: 8px; margin-bottom: 9px; cursor: pointer; background: var(--white);
+    }
+    .chk-row.active { border-color: var(--red); background: var(--red-soft); }
+    .chk-box { width: 21px; height: 21px; min-width: 21px; border-radius: 5px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.8rem; color: var(--white); margin-top: 2px; }
+    .chk-row.active .chk-box { background: var(--red); border-color: var(--red); }
+
+    /* CALCULATOR */
+    .rng-group { margin-bottom: 16px; }
+    .rng-group label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; color: var(--navy); }
+    .rng-group input { width: 100%; accent-color: var(--navy); }
+    .calc-out { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 14px; }
+    .calc-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .calc-line:last-child { border-bottom: none; font-weight: 900; color: var(--navy); font-size: 1.1rem; }
+
+    /* BULLETS & ACCORDION */
+    .fb-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+    .fb-card h3 { font-size: 1.08rem; color: var(--navy); margin-bottom: 5px; }
+    .fb-card p { margin-bottom: 0; color: var(--muted); }
+    .acc-item { background: var(--white); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+    .acc-btn { width: 100%; background: var(--white); border: none; padding: 14px 16px; text-align: left; font-weight: 700; font-size: 0.95rem; color: var(--navy); display: flex; justify-content: space-between; cursor: pointer; }
+    .acc-body { display: none; padding: 0 16px 14px; color: var(--muted); border-top: 1px solid var(--bg); }
+    .acc-item.open .acc-body { display: block; padding-top: 10px; }
+
+    /* SAMPLES */
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .tab-btn { background: var(--white); border: 1px solid var(--border); padding: 8px 13px; border-radius: 7px; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .sample-box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+    .sample-box img { max-width: 100%; max-height: 540px; border: 1px solid var(--border); border-radius: 6px; }
+
+    /* CONTRAST & PRICING */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 22px 0; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .bad-box { background: #FFF8F8; border: 1px solid #FECACA; border-radius: 12px; padding: 22px; }
+    .good-box { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px; padding: 22px; }
+    .clist { list-style: none; margin-top: 12px; }
+    .clist li { position: relative; padding-left: 26px; margin-bottom: 10px; }
+    .bad-box li::before { content: "✕"; position: absolute; left: 0; color: var(--red); font-weight: 900; }
+    .good-box li::before { content: "✓"; position: absolute; left: 0; color: var(--wa); font-weight: 900; }
+
+    .pay-panel { background: var(--white); border: 2px solid var(--gold); border-radius: 18px; padding: 30px 24px; box-shadow: 0 18px 40px rgba(20,43,70,0.12); }
+    .offer-banner { background: var(--red-soft); border: 1px solid #FECACA; color: var(--red); font-weight: 800; padding: 11px 14px; border-radius: 8px; text-align: center; margin-bottom: 18px; font-size: 0.94rem; }
+    .price-box { background: var(--bg); border: 1.5px dashed var(--navy); border-radius: 12px; padding: 18px; text-align: center; margin: 18px 0; }
+    .old-price { text-decoration: line-through; color: var(--red); font-size: 1.25rem; font-weight: 800; }
+    .new-price { font-size: 2.55rem; font-weight: 900; color: var(--navy); line-height: 1.1; margin: 4px 0; }
+    .lipa-card { background: #FFFBEB; border: 1.5px solid var(--gold); border-radius: 12px; padding: 18px; margin: 18px 0; text-align: center; }
+    .lipa-num { font-size: 2rem; font-weight: 900; color: var(--navy); letter-spacing: 0.05em; margin: 4px 0; }
+    .copy-btn { background: var(--navy); color: var(--gold); border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.84rem; cursor: pointer; margin-top: 6px; }
+
+    select, textarea { width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.94rem; background: var(--white); margin-top: 8px; }
+    textarea { min-height: 110px; margin-bottom: 12px; }
+
+    .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: rgba(6,14,24,0.96); border-top: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: 1.3fr 1fr; padding: 8px; gap: 8px; }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    .mobile-bar a { text-align: center; padding: 11px 8px; border-radius: 6px; font-size: 0.84rem; font-weight: 800; text-decoration: none; }
+    footer { background: var(--navy-deep); color: #94A3B8; text-align: center; padding: 40px 20px; font-size: 0.88rem; }
+    footer strong { color: var(--white); }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body id="top">
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand"><span>SME TANZANIA</span> • SIRI YA FEDHA ZA BIASHARA</div>
+      <a href="#malipo" class="nav-btn">Ofa ya Watu 10: TSh 15,000</a>
+    </div>
+  </nav>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">OFA MAALUM KWA WATU 10 WA KWANZA — TSH 15,000 BADALA YA 50,000</span>
+        <h1>UNAUZA KILA SIKU, LAKINI <span>FEDHA ZA BIASHARA YAKO</span> ZINAKWENDA WAPI?</h1>
+        <p style="color:#F1F5F9; font-size:1.08rem;">
+          Hakuna maumivu makubwa kama kufungua biashara alfajiri, kuhudumia wateja siku nzima, na kuona bidhaa zikitoka—halafu unapofunga hesabu za mwezi unashindwa kuelewa pesa zimebaki wapi na fedha za kuagiza mzigo mpya hazitoshi.
+        </p>
+        <div class="hook-quote">
+          <strong>Je, ungependa kugundua wapi fedha zako za mauzo zinapotelea kimyakimya na kuweka mfumo rahisi wa kufuatilia mauzo, gharama, madeni na faida yako halisi?...</strong><br />
+          <span style="font-size:0.94rem; color:#CBD5E1;">Kama umejibu NDIYO, basi ukurasa huu ndio kitu muhimu zaidi utachokisoma kwa ajili ya biashara yako leo. Endelea kusoma hapa chini.</span>
+        </div>
+        <div class="cta-row">
+          <a href="#malipo" class="btn btn-gold">CHUKUA OFA YA WATU 10 (TSh 15,000) →</a>
+          <a href="#ukweli" class="btn btn-outline">SOMA UKWELI HUU KWANZA ↓</a>
+        </div>
+      </div>
+
+      <div class="cover-wrap">
+        <img src="cover.png" alt="Jalada la kitabu SIRI YA FEDHA ZA BIASHARA - Adilu Y. Buryo" onerror="this.style.display='none'; document.getElementById('bookMockup').style.display='block';" />
+        <div id="bookMockup" class="book-mockup" style="display:none;">
+          <span class="book-badge">SME TANZANIA</span>
+          <div class="book-title-art">SIRI YA FEDHA<span>ZA BIASHARA</span></div>
+          <div class="book-sub-art">Mbinu za Fedha kwa Biashara Imara</div>
+          <p style="font-size:0.82rem; color:#475569; margin-bottom:10px;">Mwongozo wa Vitendo • Sura 14 • Majedwali &amp; Mpango wa Siku 30</p>
+          <div class="book-author-art">ADILU Y. BURYO</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. EMOTIONAL LETTER & DIAGNOSIS -->
+  <section id="ukweli" class="bg-light">
+    <div class="container col">
+      <div class="card">
+        <span class="pill">SOMA HII KWA MAKINI SANA</span>
+        <h2>Kwanini Biashara Yako Inakuwa na Wateja Wengi, Lakini Mfukoni Huna Pesa?</h2>
+        <p>Rafiki mfanyabiashara, hebu jiulize kwa uaminifu kabisa bila kujidanganya:</p>
+        <ul class="scene-list">
+          <li><strong>1. Unauza bidhaa kila siku, lakini ukienda kuagiza mzigo mpya unakuta pesa haijatosha.</strong> Unabaki unashangaa: <em>"Juzi tu nilifanya mauzo mazuri, hizi pesa zimeyeyukia wapi?"</em></li>
+          <li><strong>2. Unachukua elfu tano ya mboga, elfu kumi ya umeme au nauli kwenye droo ya biashara bila kuandika.</strong> Unaona ni pesa ndogo tu, kumbe mwisho wa mwezi umekula mtaji wa biashara yako mwenyewe bila kujua.</li>
+          <li><strong>3. Wateja wanakopa bidhaa na kuondoka nazo, lakini huna daftari linalokuonyesha nani anadaiwa kiasi gani na analipa lini.</strong> Mauzo yanaonekana mengi kwenye maneno, lakini fedha taslimu mkononi hakuna.</li>
+          <li><strong>4. Unaingiza bidhaa mpya dukani wakati kuna bidhaa nyingine zimekaa miezi mingi bila kuuzwa.</strong> Mtaji wako umefungwa kwenye vitu visivyozunguka, huku biashara ikikosa pumzi ya fedha.</li>
+        </ul>
+
+        <div class="alert-red">
+          UKWELI MCHUNGU: Biashara haifi ghafla kwa siku moja. Biashara inakufa kidogokidogo kila siku unapoendesha mauzo bila rekodi, bila kujua faida halisi baada ya gharama, na bila kutenganisha fedha za biashara na matumizi yako binafsi.
+        </div>
+
+        <p>
+          <strong>Naitwa Adilu Yunusa Buryo.</strong> Kupitia mafunzo yangu kwa wafanyabiashara wadogo na wa kati (SME Tanzania), nimekutana na wamiliki wengi wenye bidii ya ajabu. Wanaamka saa 11 alfajiri na kufunga saa 4 usiku. Lakini ukimwuliza: <em>"Mwezi uliopita biashara yako imetengeneza faida halisi ya shilingi ngapi baada ya kutoa gharama zote?"</em> — anabaki kimya au anakisia.
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Unapokisia hesabu za biashara yako, unakula mtaji ukidhani unakula faida.</strong> Ndiyo maana nimeandika mwongozo wa vitendo wa <strong>SIRI YA FEDHA ZA BIASHARA</strong>—ramani rahisi ya hatua kwa hatua itakayokuonyesha jinsi ya kudhibiti kila shilingi inayoingia na kutoka kwenye biashara yako kwa kutumia daftari, Excel au Google Sheets.
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:24px; border:1.5px solid var(--navy);">
+        <span class="pill">JIKAGUE SASA HIVI</span>
+        <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:6px;">Weka Tiki Kwenye Mianya Unayoiona Kwenye Biashara Yako:</h3>
+        <p class="small">Bonyeza visanduku vinavyokuhusu uone ukweli wa hali yako:</p>
+
+        <div class="chk-row" onclick="toggleDiag(this)"><div class="chk-box">✓</div><div><strong>Mauzo mengi yenye salio dogo:</strong> Unauza kila siku lakini mwisho wa mwezi huna fedha za kutosha.</div></div>
+        <div class="chk-row" onclick="toggleDiag(this)"><div class="chk-box">✓</div><div><strong>Kuchanganya fedha binafsi na za biashara:</strong> Unatumia fedha za biashara kwa mahitaji binafsi bila kuzirekodi.</div></div>
+        <div class="chk-row" onclick="toggleDiag(this)"><div class="chk-box">✓</div><div><strong>Madeni ya wateja:</strong> Umeuza bidhaa nyingi kwa mkopo na unakosa fedha taslimu za kuagiza mzigo mpya.</div></div>
+        <div class="chk-row" onclick="toggleDiag(this)"><div class="chk-box">✓</div><div><strong>Stock inayokaa muda mrefu:</strong> Kuna bidhaa zimekaa dukani muda mrefu na kufunga mtaji wako.</div></div>
+        <div class="chk-row" onclick="toggleDiag(this)"><div class="chk-box">✓</div><div><strong>Gharama zinazorudiarudia:</strong> Usafiri, vifungashio na matumizi madogomadogo yanakula faida kimyakimya.</div></div>
+        <div class="chk-row" onclick="toggleDiag(this)"><div class="chk-box">✓</div><div><strong>Kukosa kumbukumbu:</strong> Huna rekodi kamili za kulinganisha hali ya biashara ya leo na ya mwezi uliopita.</div></div>
+
+        <div id="diagBox" style="display:none; background:var(--navy); color:var(--white); padding:18px; border-radius:10px; margin-top:14px;">
+          <h3 id="diagTitle" style="color:var(--gold); margin-bottom:6px;">Umegundua mwanya 1</h3>
+          <p style="color:#E2E8F0; margin-bottom:12px;">Kila mwanya unaouacha wazi unagharimu biashara yako mamia ya maelfu ya shilingi. Tumia ofa ya watu 10 wa kwanza kujipatia kitabu kwa <strong>TSh 15,000</strong> (badala ya TSh 50,000) leo.</p>
+          <a href="#malipo" class="btn btn-gold">Chukua Nakala Yako Sasa (TSh 15,000) →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROFIT CALCULATOR -->
+  <section>
+    <div class="container col">
+      <span class="pill">ONDOA KUBAHATISHA KWENYE HESABU ZAKO</span>
+      <h2>MFANO MDOGO WA NAMNA YA KUANGALIA FAIDA</h2>
+      <p>Sogeza vipimo hapa chini uone jinsi mauzo ya <strong>TSh 1,000,000</strong> yanavyobakiwa na <strong>TSh 160,000</strong> tu baada ya kutoa gharama:</p>
+      <div class="card" style="border:1.5px solid var(--navy);">
+        <div class="rng-group">
+          <label><span>Mauzo ya Bidhaa</span> <span id="lblSales">TSh 1,000,000</span></label>
+          <input type="range" id="rngSales" min="200000" max="10000000" step="100000" value="1000000" oninput="calcProfit()" />
+        </div>
+        <div class="rng-group">
+          <label><span>Gharama ya Bidhaa Zilizouzwa</span> <span id="lblCogs">TSh 700,000</span></label>
+          <input type="range" id="rngCogs" min="100000" max="8000000" step="50000" value="700000" oninput="calcProfit()" />
+        </div>
+        <div class="rng-group">
+          <label><span>Gharama za Uendeshaji</span> <span id="lblOpex">TSh 140,000</span></label>
+          <input type="range" id="rngOpex" min="20000" max="3000000" step="20000" value="140000" oninput="calcProfit()" />
+        </div>
+        <div class="calc-out">
+          <div class="calc-line"><span>Faida Ghafi:</span> <strong id="outGross">TSh 300,000</strong></div>
+          <div class="calc-line"><span>Gharama za Uendeshaji:</span> <strong id="outOpex">- TSh 140,000</strong></div>
+          <div class="calc-line"><span>Kiasi Kinachobaki Baada ya Gharama:</span> <span id="outNet">TSh 160,000</span></div>
+        </div>
+        <p class="small" style="margin-top:12px; margin-bottom:0;">
+          Ukijisahau ukachukua TSh 250,000 kwa matumizi binafsi kwenye mauzo haya, tayari umekata <strong>TSh 90,000 ya mtaji wako</strong>!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BENEFITS, 14 CHAPTERS & SAMPLES -->
+  <section id="yaliyomo" class="bg-light">
+    <div class="container col">
+      <span class="pill">NDANI YA SIRI YA FEDHA ZA BIASHARA</span>
+      <h2>MAMBO 8 UTAKAYOJIFUNZA KATIKA KITABU HIKI</h2>
+
+      <div class="fb-card"><h3>1. Kuelewa faida ya biashara yako</h3><p>Jifunze kuhusianisha mauzo, gharama ya bidhaa zilizouzwa na gharama za uendeshaji ili ujue faida halisi badala ya kubahatisha.</p></div>
+      <div class="fb-card"><h3>2. Kufuatilia fedha zinazoingia na kutoka</h3><p>Jifunze kuandaa rekodi ya kila siku ya fedha ulizopokea, ulizolipa na salio lililobaki ili ubaini mahali fedha zinapopotea.</p></div>
+      <div class="fb-card"><h3>3. Kutenganisha fedha binafsi na za biashara</h3><p>Tumia maswali na jedwali la mazoezi kurekodi fedha unazochukua au kuingiza kwenye biashara ili usile mtaji wako.</p></div>
+      <div class="fb-card"><h3>4. Kusimamia madeni ya wateja</h3><p>Jifunze kuandika kiasi kinachodaiwa, tarehe ya malipo na salio la kila deni ili ufuatilie malipo kwa utaratibu.</p></div>
+      <div class="fb-card"><h3>5. Kukagua stock yako</h3><p>Jifunze kutofautisha bidhaa zinazouzwa haraka na zinazouzwa polepole ili usifunge mtaji kwenye mzigo uliokwama.</p></div>
+      <div class="fb-card"><h3>6. Kutambua gharama zinazojirudia</h3><p>Tumia jedwali la gharama kuangalia matumizi ya biashara na kutambua yale yanayokula faida mwishoni mwa mwezi.</p></div>
+      <div class="fb-card"><h3>7. Kuandaa bajeti ya biashara</h3><p>Jifunze kupanga mapato na matumizi ya mwezi kisha kulinganisha mpango wako na matokeo halisi.</p></div>
+      <div class="fb-card"><h3>8. Kujenga utaratibu wa ukaguzi wa kila wiki</h3><p>Tumia muhtasari wa biashara unaojumuisha mauzo, fedha zilizopo, madeni, stock, gharama na faida.</p></div>
+
+      <h3 style="color:var(--navy); margin:32px 0 12px;">Sura 14 za Maudhui Muhimu (Bonyeza kuona kilichomo)</h3>
+      <div id="chaptersList"></div>
+
+      <h3 style="color:var(--navy); margin:32px 0 12px;">Kagua Sampuli Halisi ya Kurasa za Ndani</h3>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="setSample('yaliyomo.png', this)">Yaliyomo (Uk. 3)</button>
+        <button type="button" class="tab-btn" onclick="setSample('sura1.png', this)">Sura ya 1 (Uk. 5)</button>
+        <button type="button" class="tab-btn" onclick="setSample('sura2.png', this)">Sura ya 2 (Uk. 7)</button>
+        <button type="button" class="tab-btn" onclick="setSample('sura3.png', this)">Sura ya 3 (Uk. 9)</button>
+        <button type="button" class="tab-btn" onclick="setSample('sura5.png', this)">Sura ya 5 (Uk. 13)</button>
+      </div>
+      <div class="sample-box">
+        <img id="sampleImg" src="yaliyomo.png" alt="Sampuli ya ukurasa wa kitabu" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REGRET / CONTRAST -->
+  <section>
+    <div class="container col">
+      <span class="pill">FIKIRIA HILI KABLA HUJAONDOKA</span>
+      <h2>Kwanini Utajilaumu Ukikosa Ofa Hii ya Watu 10 wa Kwanza?</h2>
+      <p>
+        Bei halisi ya kitabu hiki ni <strong>TSh 50,000</strong>. Lakini kwa <strong>watu 10 wa kwanza</strong> wanaochukua hatua leo, unajipatia nakala kamili kwa <strong>TSh 15,000 tu</strong> (unaokoa TSh 35,000 nzima). Nafasi 10 zikijaa, bei inarudi TSh 50,000.
+      </p>
+      <div class="grid-2">
+        <div class="bad-box">
+          <h3 style="color:var(--red);">Ukiondoka Bila Kitabu Hiki:</h3>
+          <ul class="clist">
+            <li>Kesho utarudi kazini na kuendelea kuuza bila kujua faida yako halisi baada ya gharama.</li>
+            <li>Mwisho wa mwezi utashangaa tena kwanini mauzo yalikuwa mengi lakini fedha za mzigo hazitoshi.</li>
+            <li>Utaendelea kuchanganya fedha za biashara na matumizi binafsi bila kipimo.</li>
+            <li>Utakosa ofa ya TSh 15,000 na kulazimika kulipia TSh 50,000 baadaye.</li>
+          </ul>
+        </div>
+        <div class="good-box">
+          <h3 style="color:var(--wa);">Ukijipatia Nakala Yako Leo (TSh 15,000):</h3>
+          <ul class="clist">
+            <li>Unapata kitabu kamili (PDF) chenye Sura 14 na majedwali kwenye simu au kompyuta yako.</li>
+            <li>Unaanza mara moja <strong>Mpango wa Siku 30</strong> wa kurekodi mauzo, matumizi, madeni na stock.</li>
+            <li>Unajua kwa uhakika biashara yako inapata faida kiasi gani kila wiki na kila mwezi.</li>
+            <li>Unaokoa TSh 35,000 kupitia ofa ya watu 10 wa kwanza.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICE REVEAL & DIRECT PAYMENT -->
+  <section id="malipo" class="bg-light">
+    <div class="container col">
+      <div class="pay-panel">
+        <div class="offer-banner">
+          OFA MAALUM: Kwa Watu 10 wa Kwanza Pekee — Pata Kitabu Kwa TSh 15,000 Badala ya TSh 50,000!
+        </div>
+        <h2>PATA SIRI YA FEDHA ZA BIASHARA</h2>
+        <p>Unapata kifurushi kamili cha kidijitali (PDF) kinachojumuisha Sura 14, mifano ya mahesabu, majedwali ya kufuatilia fedha, madeni, stock, bajeti na mpango wa siku 30.</p>
+
+        <div class="price-box">
+          <div class="old-price">Bei Halisi: TSh 50,000</div>
+          <div class="new-price">TSh 15,000</div>
+          <p class="small" style="margin-bottom:0;">Ofa ya Watu 10 wa Kwanza • Malipo ya mara moja</p>
+        </div>
+
+        <div class="lipa-card">
+          <p style="font-size:0.84rem; font-weight:800; color:var(--navy); margin-bottom:4px;">LIPIA MOJA KWA MOJA KUPITIA AIRTEL MONEY (LIPA NAMBA)</p>
+          <div class="lipa-num">142054959</div>
+          <p style="margin-bottom:6px;">Jina: <strong>ADILU YUNUSA BURYO</strong> • Kiasi: <strong>TSh 15,000</strong></p>
+          <button type="button" class="copy-btn" id="copyBtn" onclick="copyLipa()">Nakili Lipa Namba</button>
+        </div>
+
+        <a href="https://wa.me/255795321239?text=Habari%20Adilu%2C%20nimelipia%20TSh%2015%2C000%20(Ofa%20ya%20Watu%2010%20wa%20Kwanza)%20kwenye%20Airtel%20Money%20Lipa%20Namba%20142054959%20kwa%20ajili%20ya%20kitabu%20SIRI%20YA%20FEDHA%20ZA%20BIASHARA.%20Naomba%20nakala%20yangu%20ya%20PDF." target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width:100%;">
+          Nimelipa — Tuma Uthibitisho WhatsApp (+255 795 321 239) →
+        </a>
+
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:18px; margin-top:20px;">
+          <h3 style="font-size:1.02rem; color:var(--navy); margin-bottom:4px;">Una swali au unataka kuwahi nafasi ya ofa kabla ya kulipia?</h3>
+          <p class="small" style="margin-bottom:8px;">Chagua aina ya biashara na changamoto yako hapa chini:</p>
+          <select id="selBiz" onchange="updateWa()">
+            <option value="duka au biashara ya bidhaa">Biashara: Duka au biashara ya bidhaa</option>
+            <option value="biashara ya huduma">Biashara: Biashara ya huduma</option>
+            <option value="biashara ya mtandaoni">Biashara: Biashara ya mtandaoni</option>
+            <option value="aina nyingine ya biashara">Biashara: Aina nyingine ya biashara</option>
+            <option value="bado sijaanza biashara">Biashara: Bado sijaanza biashara</option>
+          </select>
+          <select id="selChal" onchange="updateWa()">
+            <option value="fedha kuisha licha ya mauzo">Changamoto: Fedha kuisha licha ya mauzo</option>
+            <option value="kutojua faida halisi">Changamoto: Kutojua faida halisi</option>
+            <option value="kuchanganya fedha binafsi na za biashara">Changamoto: Kuchanganya fedha binafsi na za biashara</option>
+            <option value="madeni ya wateja">Changamoto: Madeni ya wateja</option>
+            <option value="stock kukaa muda mrefu">Changamoto: Stock kukaa muda mrefu</option>
+            <option value="gharama na bajeti">Changamoto: Gharama na bajeti</option>
+            <option value="kuweka kumbukumbu za biashara">Changamoto: Kuweka kumbukumbu za biashara</option>
+          </select>
+          <textarea id="waMsg"></textarea>
+          <a id="waLink" href="https://wa.me/255795321239" target="_blank" rel="noopener noreferrer" class="btn btn-navy" style="width:100%;">Tuma Ujumbe Huu WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQS -->
+  <section id="maswali">
+    <div class="container col">
+      <span class="pill">MASWALI YANAYOULIZWA MARA KWA MARA</span>
+      <h2>MASWALI UNAYOWEZA KUWA NAYO</h2>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- 8. FINAL CTA & P.S. -->
+  <section class="bg-navy">
+    <div class="container col" style="text-align:center;">
+      <h2>WAHI NAFASI YAKO KATI YA WATU 10 WA KWANZA LEO</h2>
+      <p style="margin-bottom:22px;">Usisubiri nafasi 10 ziishe na bei irudi TSh 50,000. Chukua nakala yako ya <strong>SIRI YA FEDHA ZA BIASHARA</strong> kwa <strong>TSh 15,000</strong> sasa hivi.</p>
+      <a href="#malipo" class="btn btn-gold">NATAKA KUAGIZA KWA OFA YA TSh 15,000 →</a>
+      <div style="margin-top:32px; text-align:left; background:rgba(255,255,255,0.07); padding:22px; border-radius:12px; border-left:4px solid var(--gold);">
+        <p style="margin-bottom:0; color:#F1F5F9;">
+          <strong>P.S. (Kumbukumbu ya Mwisho):</strong> Una machaguo mawili sasa hivi: kufunga ukurasa huu na kuendelea kujiuliza kwanini unauza kila siku lakini mtaji hauongezeki, <strong>AU</strong> kuwekeza <strong>TSh 15,000</strong> (badala ya TSh 50,000) ukiwa miongoni mwa watu 10 wa kwanza na kuanza kudhibiti fedha za biashara yako leo. Uamuzi ni wako.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>SME TANZANIA</strong> • <strong>SIRI YA FEDHA ZA BIASHARA</strong> — Adilu Y. Buryo</p>
+      <p>WhatsApp: +255 795 321 239</p>
+      <p style="font-size:0.84rem; margin-top:8px;">&copy; <span id="yr"></span> SME Tanzania &amp; Adilu Y. Buryo. Haki zote zimehifadhiwa.</p>
+      <p style="margin-top:10px; margin-bottom:0;"><a href="#top" style="color:var(--gold); text-decoration:none; font-weight:700;">Rudi Juu ya Ukurasa ↑</a></p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="#malipo" style="background:var(--gold); color:var(--navy);">Ofa: TSh 15,000 (Watu 10)</a>
+    <a href="https://wa.me/255795321239?text=Habari%20Adilu%2C%20nimeona%20ofa%20ya%20kitabu%20SIRI%20YA%20FEDHA%20ZA%20BIASHARA%20kwa%20TSh%2015%2C000." target="_blank" rel="noopener noreferrer" style="background:var(--wa); color:var(--white);">WhatsApp →</a>
+  </div>
+
+  <script>
+    function toggleDiag(el) {
+      el.classList.toggle("active");
+      const n = document.querySelectorAll(".chk-row.active").length;
+      const box = document.getElementById("diagBox");
+      if (n > 0) {
+        box.style.display = "block";
+        document.getElementById("diagTitle").textContent = n === 1 ? "Umegundua mwanya 1 unaopoteza fedha" : `Umegundua mianya ${n} inayopoteza fedha`;
+      } else { box.style.display = "none"; }
+    }
+
+    const chapters = [
+      ["1. Siri iliyojificha ndani ya mauzo.", "Tofauti kati ya fedha zinazoingia dukani na fedha halisi zinazobaki baada ya gharama."],
+      ["2. Kutambua athari za kuchanganya fedha binafsi na za biashara.", "Namna matumizi binafsi yasiyoandikwa yanavyopunguza mtaji."],
+      ["3. Kufuatilia mtiririko wa fedha za biashara.", "Kupima cash flow: salio la mwanzo, fedha zilizoingia na fedha zilizotoka."],
+      ["4. Kuhesabu faida baada ya gharama.", "Kuhesabu faida ghafi na faida halisi baada ya kutoa gharama zote."],
+      ["5. Kusimamia madeni ya wateja.", "Kurekodi wateja wanaokopa, kiwango cha mkopo, tarehe ya malipo na salio."],
+      ["6. Kukagua bidhaa na fedha zilizofungwa kwenye stock.", "Kutambua bidhaa zinazokwenda haraka na zinazofunga mtaji."],
+      ["7. Kutambua gharama zinazopunguza faida.", "Kukagua gharama ndogondogo zinazojirudia mwishoni mwa mwezi."],
+      ["8. Kujenga mfumo wa kumbukumbu za biashara.", "Kuweka daftari au majedwali rahisi ya mauzo, manunuzi, matumizi na madeni."],
+      ["9. Kuandaa bajeti na makadirio ya mwezi.", "Kupanga mapato na matumizi na kulinganisha na matokeo halisi."],
+      ["10. Kujenga utaratibu wa udhibiti wa biashara.", "Kuweka sheria rahisi za usimamizi wa fedha na bidhaa kila siku."],
+      ["11. Kutumia muhtasari wa biashara kila wiki.", "Fomu fupi ya kukagua afya ya biashara yako kila wiki."],
+      ["12. Mpango wa siku 30 wa kuchukua hatua.", "Ratiba ya wiki nne ya kuanza kuweka rekodi na kudhibiti fedha."],
+      ["13. Kanuni 10 za usimamizi wa biashara.", "Misingi 10 ya kuzingatia kila siku katika kusimamia fedha za biashara."],
+      ["14. Kuandaa mpango wako wa utekelezaji.", "Hatua za kuweka malengo na ratiba ya utekelezaji."]
+    ];
+
+    const faqs = [
+      ["Kitabu hiki kinamfaa mfanyabiashara wa aina gani?", "Kimeandaliwa kwa wafanyabiashara wa bidhaa na huduma wanaotaka kufuatilia fedha, gharama na faida. Mada za stock zinafaa zaidi kwa biashara zinazouza bidhaa."],
+      ["Je, lazima niwe mtaalamu wa uhasibu?", "Hapana. Kitabu kinaeleza dhana za msingi kwa mifano na mazoezi. Unaweza kuanza kwa kutumia daftari au programu unayoifahamu."],
+      ["Je, nitajifunza kuhesabu faida?", "Ndiyo. Kitabu kinaonyesha namna ya kuhusianisha mauzo, gharama ya bidhaa zilizouzwa na gharama za uendeshaji katika mahesabu ya faida."],
+      ["Je, kitabu kina mazoezi?", "Ndiyo. Kina maswali ya kujipima, majedwali ya kufuatilia taarifa na mpango wa kuchukua hatua."],
+      ["Je, ninaweza kutumia simu kusoma kitabu?", "Kitabu kiko katika PDF. Unaweza kukisoma kwenye simu yenye programu inayofungua PDF, kompyuta au kifaa kingine kinachotumia PDF."],
+      ["Je, nitapata faida baada ya siku 30?", "Mpango wa siku 30 unakusaidia kuanza kuweka rekodi, kukagua taarifa na kupanga hatua. Matokeo ya biashara yatategemea hali yake na utekelezaji wako."],
+      ["Nitaagizaje kitabu kwa bei ya ofa?", "Lipia TSh 15,000 (ofa ya watu 10 wa kwanza badala ya TSh 50,000) kupitia Airtel Money Lipa Namba 142054959 (ADILU YUNUSA BURYO) kisha bonyeza kitufe cha WhatsApp kutuma uthibitisho."],
+      ["Je, ninaweza kuuliza swali kabla ya kununua?", "Ndiyo. Tumia sehemu ya kutuma ujumbe WhatsApp hapo juu kueleza aina ya biashara yako na unachotaka kufahamu."]
+    ];
+
+    function renderAcc(items, id) {
+      const el = document.getElementById(id);
+      items.forEach(([q, a]) => {
+        const d = document.createElement("div");
+        d.className = "acc-item";
+        d.innerHTML = `<button type="button" class="acc-btn"><span>${q}</span><span>+</span></button><div class="acc-body">${a}</div>`;
+        d.querySelector(".acc-btn").onclick = () => {
+          d.classList.toggle("open");
+          d.querySelector(".acc-btn span:last-child").textContent = d.classList.contains("open") ? "−" : "+";
+        };
+        el.appendChild(d);
+      });
+    }
+    renderAcc(chapters, "chaptersList");
+    renderAcc(faqs, "faqList");
+
+    function setSample(src, btn) {
+      document.getElementById("sampleImg").src = src;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function fmt(n) { return "TSh " + Number(n).toLocaleString("en-US"); }
+    function calcProfit() {
+      const s = +document.getElementById("rngSales").value;
+      const c = +document.getElementById("rngCogs").value;
+      const o = +document.getElementById("rngOpex").value;
+      document.getElementById("lblSales").textContent = fmt(s);
+      document.getElementById("lblCogs").textContent = fmt(c);
+      document.getElementById("lblOpex").textContent = fmt(o);
+      document.getElementById("outGross").textContent = fmt(s - c);
+      document.getElementById("outOpex").textContent = "- " + fmt(o);
+      document.getElementById("outNet").textContent = fmt(s - c - o);
+    }
+
+    function updateWa() {
+      const biz = document.getElementById("selBiz").value;
+      const chal = document.getElementById("selChal").value;
+      const msg = `Habari Adilu, nimeona ofa ya kitabu SIRI YA FEDHA ZA BIASHARA (TSh 15,000 badala ya TSh 50,000 kwa watu 10 wa kwanza).\n\nAina ya biashara yangu ni ${biz}.\nChangamoto ninayotaka kuielewa ni ${chal}.\n\nNaomba kuwahi nafasi ya ofa na kupata maelekezo ya nakala yangu ya PDF.`;
+      document.getElementById("waMsg").value = msg;
+      document.getElementById("waLink").href = `https://wa.me/255795321239?text=${encodeURIComponent(msg)}`;
+    }
+    document.getElementById("waMsg").addEventListener("input", function () {
+      document.getElementById("waLink").href = `https://wa.me/255795321239?text=${encodeURIComponent(this.value)}`;
+    });
+
+    function copyLipa() {
+      navigator.clipboard.writeText("142054959");
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Imenakiliwa ✓";
+      setTimeout(() => b.textContent = "Nakili Lipa Namba", 2000);
+    }
+
+    updateWa();
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
